@@ -59,12 +59,14 @@
   font-size: 0.95rem;
 }
 
-.command-item:hover {
+.command-item:hover,
+.command-item.active {
   background: rgba(255, 255, 255, 0.05);
   color: var(--text-primary);
 }
 
-[data-theme='light'] .command-item:hover {
+[data-theme='light'] .command-item:hover,
+[data-theme='light'] .command-item.active {
   background: rgba(0, 0, 0, 0.05);
 }
 

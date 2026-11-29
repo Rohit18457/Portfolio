@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { GraduationCap, MapPin, Calendar, Award } from 'lucide-react';
+import { MapPin, Calendar, Award } from 'lucide-react';
 import './AcademicSection.css';
 
 const AcademicSection = () => {
@@ -8,16 +8,9 @@ const AcademicSection = () => {
     college: "MGM'S COLLEGE OF ENGINEERING, NANDED",
     university: "Dr. Babasaheb Ambedkar Technological University, Lonere",
     year: "2023 - 2027",
-    cgpa: "7.4 / 10.0",
+    cgpa: "7.34 / 10.0",
     coursework: "Data Structures, Algorithms, DBMS, Operating Systems, Computer Networks, AI"
   };
-
-  const progressBars = [
-    { name: "Data Structures & Algorithms", value: 90 },
-    { name: "Full-Stack Web Development", value: 85 },
-    { name: "Cloud Computing (AWS)", value: 75 },
-    { name: "Generative AI", value: 70 }
-  ];
 
   return (
     <section id="academics" className="section academics-section">

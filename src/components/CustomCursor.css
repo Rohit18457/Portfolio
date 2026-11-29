@@ -21,3 +21,10 @@
   pointer-events: none;
   z-index: 10000;
 }
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor,
+  .custom-cursor-dot {
+    display: none;
+  }
+}

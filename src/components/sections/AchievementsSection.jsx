@@ -8,44 +8,44 @@ const AchievementsSection = () => {
     {
       id: 1,
       title: "Intern at Infosys Springboard",
-      date: "Recent",
-      desc: "Remote Internship. Gained hands-on experience in building and managing various projects.",
+      date: "Internship",
+      desc: "Remote Internship. Gained hands-on experience in building and managing various software projects.",
       certImage: "/certificates/internship.pdf"
     },
     {
       id: 2,
+      title: "Full Stack Generative AI & Agentic AI with Python",
+      date: "Nov 2026 · Udemy",
+      desc: "Completed 32.5-hour comprehensive program by Hitesh Choudhary & Piyush Garg covering LLMs, RAG pipelines, LangChain, and autonomous AI agents.",
+      certImage: "/certificates/AgentiAI_Certificate.pdf"
+    },
+    {
+      id: 3,
       title: "DBMS by NPTEL",
       date: "Certification",
       desc: "Completed comprehensive certification course in Database Management Systems.",
       certImage: "/certificates/dbms.pdf"
     },
     {
-      id: 3,
+      id: 4,
       title: "AI by Infosys Springboard",
       date: "Certification",
       desc: "Completed course on Artificial Intelligence fundamentals.",
       certImage: "/certificates/ai.pdf"
     },
     {
-      id: 4,
+      id: 5,
       title: "Machine Learning by Infosys Springboard",
       date: "Certification",
       desc: "Certification focusing on ML algorithms and practical implementations.",
       certImage: null
     },
     {
-      id: 5,
+      id: 6,
       title: "Introduction to Internet of Things by NPTEL",
       date: "Certification",
       desc: "Comprehensive course exploring IoT architectures and protocols.",
       certImage: "/certificates/iot.pdf"
-    },
-    {
-      id: 6,
-      title: "AWS by Infosys Springboard",
-      date: "Certification",
-      desc: "Learned cloud computing concepts and AWS core services.",
-      certImage: "/certificates/aws.pdf"
     },
     {
       id: 7,

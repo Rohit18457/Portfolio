@@ -27,19 +27,23 @@ const TerminalPage = () => {
     ],
     whoami: () => [
       'Rohit Suryawanshi',
-      'Computer Science Student & Aspiring Software Engineer.',
-      'Passionate about Cloud, AI, and Full-Stack Development.'
+      'Computer Science Student & Software Engineer.',
+      'Building Generative AI, Agentic Systems, Async RAG Pipelines, and Full-Stack Apps.'
     ],
     projects: () => [
-      '1. Smart Crop Advisory System (ML, React, Node.js)',
-      '2. AI Chatbot for Student Assistance (GenAI, React)',
-      '3. PCB Defect Detection System (Computer Vision, Python)'
+      '1. Async RAG Pipeline (Python, FastAPI, Redis/Valkey, RQ, Qdrant, Groq, Docker)',
+      '2. AutoCodeX — Autonomous AI Coding Agent (Python, Groq/Qwen, Pydantic v2, ReAct)',
+      '3. Smart Crop Advisory System (Machine Learning, Python, React)',
+      '4. AI Chatbot for Student Assistance (Generative AI, React, Prompt Engineering)',
+      '5. PCB Defect Detection System (Computer Vision, Python, Deep Learning)'
     ],
     skills: () => [
-      'Languages: C++, Python, JavaScript',
-      'Web: React, Node.js, Express.js',
-      'Cloud & AI: AWS, Prompt Engineering',
-      'Core: DSA, OOP, DBMS, OS, Networks'
+      'Languages: Python, JavaScript, C++',
+      'Web & APIs: React, FastAPI, HTML, CSS',
+      'AI & Agents: LangChain, RAG Pipelines, Generative AI, AI Agents, Prompt Engineering, Groq, Sentence Transformers',
+      'Databases & Queues: Qdrant, Redis / Valkey, MongoDB, MySQL',
+      'Tools & DevOps: Docker, Docker Compose, RQ, Pydantic v2, Git & GitHub',
+      'Core CS: DSA, OOP, DBMS, OS, Computer Networks'
     ],
     contact: () => [
       'Email: rohitsuryawanshi775682@gmail.com',

@@ -30,10 +30,10 @@
 }
 
 .filter-btn.active {
-  background: var(--gradient-accent);
-  color: white;
+  background: var(--text-primary);
+  color: var(--bg-primary);
   border-color: transparent;
-  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.25);
 }
 
 .skills-grid {

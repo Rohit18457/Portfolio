@@ -1,39 +1,86 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { Terminal, User, Code, FileText, Mail, Trophy, Map } from 'lucide-react';
+import { Terminal, User, Code, FileText, Mail, Trophy, Map, GraduationCap, Code2 } from 'lucide-react';
 import './CommandPalette.css';
 
 const CommandPalette = ({ isOpen, onClose }) => {
   const [search, setSearch] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
   const navigate = useNavigate();
 
-  const commands = [
-    { id: 'home', title: 'Home', icon: <User size={18} />, action: () => { navigate('/'); window.scrollTo(0,0); } },
-    { id: 'terminal', title: 'Developer Terminal', icon: <Terminal size={18} />, action: () => navigate('/terminal') },
-    { id: 'about', title: 'About Me', icon: <User size={18} />, action: () => { navigate('/'); document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }); } },
-    { id: 'skills', title: 'Skills', icon: <Code size={18} />, action: () => { navigate('/'); document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }); } },
-    { id: 'projects', title: 'Projects', icon: <Code size={18} />, action: () => { navigate('/'); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); } },
-    { id: 'achievements', title: 'Achievements', icon: <Trophy size={18} />, action: () => { navigate('/'); document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth' }); } },
-    { id: 'journey', title: 'Journey', icon: <Map size={18} />, action: () => { navigate('/'); document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' }); } },
-    { id: 'resume', title: 'Resume', icon: <FileText size={18} />, action: () => { navigate('/'); document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' }); } },
-    { id: 'contact', title: 'Contact', icon: <Mail size={18} />, action: () => { navigate('/'); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); } },
-  ];
+  const commands = useMemo(() => {
+    const scrollToSection = (id) => {
+      navigate('/');
+      setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    };
 
-  const filteredCommands = commands.filter(cmd => 
-    cmd.title.toLowerCase().includes(search.toLowerCase())
+    return [
+      { id: 'home', title: 'Home', icon: <User size={18} />, action: () => { navigate('/'); window.scrollTo(0, 0); } },
+      { id: 'terminal', title: 'Developer Terminal', icon: <Terminal size={18} />, action: () => navigate('/terminal') },
+      { id: 'about', title: 'About Me', icon: <User size={18} />, action: () => scrollToSection('about') },
+      { id: 'academics', title: 'Academic Background', icon: <GraduationCap size={18} />, action: () => scrollToSection('academics') },
+      { id: 'skills', title: 'Technical Skills', icon: <Code size={18} />, action: () => scrollToSection('skills') },
+      { id: 'projects', title: 'Featured Projects', icon: <Code size={18} />, action: () => scrollToSection('projects') },
+      { id: 'achievements', title: 'Achievements & Certifications', icon: <Trophy size={18} />, action: () => scrollToSection('achievements') },
+      { id: 'profiles', title: 'Coding Profiles', icon: <Code2 size={18} />, action: () => scrollToSection('profiles') },
+      { id: 'journey', title: 'My Journey', icon: <Map size={18} />, action: () => scrollToSection('journey') },
+      { id: 'resume', title: 'Resume', icon: <FileText size={18} />, action: () => scrollToSection('resume') },
+      { id: 'contact', title: 'Contact', icon: <Mail size={18} />, action: () => scrollToSection('contact') },
+    ];
+  }, [navigate]);
+
+  const filteredCommands = useMemo(
+    () => commands.filter(cmd => cmd.title.toLowerCase().includes(search.toLowerCase())),
+    [commands, search]
   );
+
+  const clampedActiveIndex = filteredCommands.length > 0
+    ? Math.min(activeIndex, filteredCommands.length - 1)
+    : 0;
 
   useEffect(() => {
     if (isOpen) {
-      setSearch('');
       setTimeout(() => document.getElementById('command-input')?.focus(), 100);
     }
   }, [isOpen]);
 
+  const handleSearchChange = (e) => {
+    setSearch(e.target.value);
+    setActiveIndex(0);
+  };
+
+  const handleClose = () => {
+    setSearch('');
+    setActiveIndex(0);
+    onClose();
+  };
+
   const handleCommand = (action) => {
     action();
-    onClose();
+    handleClose();
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      handleClose();
+      return;
+    }
+    if (filteredCommands.length === 0) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % filteredCommands.length);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev - 1 + filteredCommands.length) % filteredCommands.length);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      handleCommand(filteredCommands[clampedActiveIndex].action);
+    }
   };
 
   return (
@@ -45,13 +92,14 @@ const CommandPalette = ({ isOpen, onClose }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={onClose}
+            onClick={handleClose}
           />
           <motion.div 
             className="command-palette glass-card"
             initial={{ opacity: 0, scale: 0.95, y: -20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
+            onKeyDown={handleKeyDown}
           >
             <div className="command-header">
               <input 
@@ -59,15 +107,17 @@ const CommandPalette = ({ isOpen, onClose }) => {
                 type="text" 
                 placeholder="Type a command or search..." 
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={handleSearchChange}
               />
             </div>
             <div className="command-list">
               {filteredCommands.length > 0 ? (
-                filteredCommands.map((cmd) => (
+                filteredCommands.map((cmd, index) => (
                   <button 
                     key={cmd.id} 
-                    className="command-item"
+                    type="button"
+                    className={`command-item ${index === clampedActiveIndex ? 'active' : ''}`}
+                    onMouseEnter={() => setActiveIndex(index)}
                     onClick={() => handleCommand(cmd.action)}
                   >
                     <span className="cmd-icon">{cmd.icon}</span>

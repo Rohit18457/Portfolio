@@ -35,7 +35,7 @@ function App() {
       <div className="app-container">
         <CustomCursor />
         <div className="bg-glow"></div>
-        <Navbar toggleTheme={toggleTheme} theme={theme} />
+        <Navbar toggleTheme={toggleTheme} theme={theme} onOpenCommandPalette={() => setIsCommandPaletteOpen(true)} />
         
         <Routes>
           <Route path="/" element={<Home />} />

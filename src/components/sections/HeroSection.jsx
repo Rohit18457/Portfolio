@@ -11,19 +11,21 @@ const TypeWriter = ({ words }) => {
   const [blink, setBlink] = useState(true);
 
   useEffect(() => {
-    if (subIndex === words[index].length + 1 && !reverse) {
-      setReverse(true);
-      return;
-    }
-    if (subIndex === 0 && reverse) {
-      setReverse(false);
-      setIndex((prev) => (prev + 1) % words.length);
-      return;
-    }
+    const isWordComplete = subIndex === words[index].length && !reverse;
+    const isWordCleared = subIndex === 0 && reverse;
+
+    const delay = isWordComplete ? 1200 : isWordCleared ? 250 : reverse ? 50 : 120;
 
     const timeout = setTimeout(() => {
-      setSubIndex((prev) => prev + (reverse ? -1 : 1));
-    }, reverse ? 50 : 150);
+      if (isWordComplete) {
+        setReverse(true);
+      } else if (isWordCleared) {
+        setReverse(false);
+        setIndex((prev) => (prev + 1) % words.length);
+      } else {
+        setSubIndex((prev) => prev + (reverse ? -1 : 1));
+      }
+    }, delay);
 
     return () => clearTimeout(timeout);
   }, [subIndex, index, reverse, words]);
@@ -45,14 +47,15 @@ const HeroSection = () => {
   const [isRocketLaunching, setIsRocketLaunching] = useState(false);
 
   const words = [
-    "Scalable Cloud Architectures",
     "Generative AI Solutions",
-    "High-Performance Interfaces",
-    "Distributed Systems"
+    "Autonomous AI Agents",
+    "Async RAG Pipelines",
+    "High-Performance Interfaces"
   ];
 
   const handleHireMe = () => {
     setIsRocketLaunching(true);
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => setIsRocketLaunching(false), 2000);
   };
 
@@ -80,7 +83,7 @@ const HeroSection = () => {
           </div>
           
           <p className="hero-desc">
-            Passionate about architecting scalable cloud infrastructure, building intuitive high-performance interfaces, and leveraging generative AI to solve complex real-world problems.
+            Passionate about architecting asynchronous RAG pipelines, autonomous AI coding agents, scalable Python backends, and intuitive high-performance interfaces to solve complex real-world problems.
           </p>
 
           <div className="hero-actions">
@@ -90,7 +93,7 @@ const HeroSection = () => {
             <a href="#resume" className="btn btn-glass">
               Download Resume <Download size={18} />
             </a>
-            <button className="btn btn-icon hire-btn" onClick={handleHireMe}>
+            <button type="button" className="btn btn-icon hire-btn" onClick={handleHireMe}>
               {isRocketLaunching ? <Rocket size={20} className="rocket-launch" /> : <Mail size={20} />}
               <span>Contact Me</span>
             </button>
@@ -98,15 +101,15 @@ const HeroSection = () => {
 
           <div className="hero-stats">
             <div className="stat-card glass-card">
-              <h3 className="text-gradient">250+</h3>
+              <h3 className="text-gradient">350+</h3>
               <p>DSA Problems</p>
             </div>
             <div className="stat-card glass-card">
-              <h3 className="text-gradient">3</h3>
+              <h3 className="text-gradient">5</h3>
               <p>Major Projects</p>
             </div>
             <div className="stat-card glass-card">
-              <h3 className="text-gradient">5</h3>
+              <h3 className="text-gradient">6</h3>
               <p>Certifications</p>
             </div>
             <div className="stat-card glass-card">
@@ -133,9 +136,9 @@ const HeroSection = () => {
             </div>
           </div>
           <div className="social-links hero-socials">
-            <a href="https://github.com/Rohit18457" target="_blank" rel="noreferrer" className="social-icon glass"><Github size={20}/></a>
-            <a href="https://www.linkedin.com/in/rohit-suryawanshi-dev" target="_blank" rel="noreferrer" className="social-icon glass"><Linkedin size={20}/></a>
-            <a href="https://leetcode.com/u/Rohit_Suryawanshi18457/" target="_blank" rel="noreferrer" className="social-icon glass"><Code2 size={20}/></a>
+            <a href="https://github.com/Rohit18457" target="_blank" rel="noreferrer" aria-label="GitHub Profile" className="social-icon glass"><Github size={20}/></a>
+            <a href="https://www.linkedin.com/in/rohit-suryawanshi-dev" target="_blank" rel="noreferrer" aria-label="LinkedIn Profile" className="social-icon glass"><Linkedin size={20}/></a>
+            <a href="https://leetcode.com/u/Rohit_Suryawanshi18457/" target="_blank" rel="noreferrer" aria-label="LeetCode Profile" className="social-icon glass"><Code2 size={20}/></a>
           </div>
         </motion.div>
 

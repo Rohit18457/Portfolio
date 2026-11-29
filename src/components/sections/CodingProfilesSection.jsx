@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Code2, TrendingUp, GitCommit, Users } from 'lucide-react';
+import { Code2, TrendingUp, Users } from 'lucide-react';
 import { FaGithub as Github, FaLinkedin as Linkedin } from 'react-icons/fa';
 import './CodingProfilesSection.css';
 
@@ -36,9 +36,12 @@ const CodingProfilesSection = () => {
             <div className="profile-stats">
               <div className="stat-item">
                 <TrendingUp size={16} className="text-gradient" />
-                <span>20 Repositories</span>
+                <span>20+ Repositories</span>
               </div>
             </div>
+            <p className="linkedin-desc">
+              Building autonomous AI coding agents, async RAG pipelines, and full-stack Python & React applications.
+            </p>
           </motion.a>
 
           {/* LeetCode Profile */}
@@ -59,21 +62,21 @@ const CodingProfilesSection = () => {
             <div className="profile-stats">
               <div className="stat-item">
                 <TrendingUp size={16} className="text-gradient" />
-                <span>250+ Solved</span>
+                <span>350+ Solved</span>
               </div>
             </div>
             <div className="lc-stats">
               <div className="lc-stat easy">
                 <span>Easy</span>
-                <strong>100</strong>
+                <strong>177</strong>
               </div>
               <div className="lc-stat medium">
                 <span>Medium</span>
-                <strong>80</strong>
+                <strong>147</strong>
               </div>
               <div className="lc-stat hard">
                 <span>Hard</span>
-                <strong>20</strong>
+                <strong>23</strong>
               </div>
             </div>
           </motion.a>
@@ -100,7 +103,7 @@ const CodingProfilesSection = () => {
               </div>
             </div>
             <p className="linkedin-desc">
-              Active in discussing cloud architectures, AI advancements, and student tech communities.
+              Active in discussing Generative AI, agentic architectures, RAG pipelines, and software engineering.
             </p>
           </motion.a>
 

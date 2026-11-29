@@ -22,7 +22,7 @@
 
 .nav-links {
   display: flex;
-  gap: 32px;
+  gap: 28px;
 }
 
 .nav-link {
@@ -54,8 +54,29 @@
 
 .nav-actions {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   align-items: center;
+}
+
+.nav-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  transition: all 0.2s ease;
+}
+
+.nav-cmd-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-blue);
+}
+
+.nav-cmd-btn kbd {
+  font-size: 0.7rem;
+  padding: 2px 5px;
 }
 
 .nav-icon {
@@ -72,8 +93,45 @@
   color: var(--text-primary);
 }
 
+.mobile-menu-btn {
+  display: none;
+}
+
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .nav-cmd-text,
+  .nav-cmd-btn kbd {
+    display: none;
+  }
+  .nav-cmd-btn {
+    padding: 8px;
+  }
+}
+
 @media (max-width: 768px) {
   .nav-links {
     display: none;
+  }
+  .mobile-menu-btn {
+    display: flex;
+  }
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 24px 20px;
+    border-top: 1px solid var(--glass-border);
+    gap: 12px;
+  }
+  .mobile-nav-link {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding: 8px 0;
+  }
+  .mobile-nav-link:hover {
+    color: var(--text-primary);
   }
 }

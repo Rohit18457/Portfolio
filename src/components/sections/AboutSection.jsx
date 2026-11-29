@@ -6,8 +6,8 @@ const AboutSection = () => {
   const storyTimeline = [
     { year: "2021", title: "Started Journey", desc: "Wrote my first 'Hello World' and fell in love with programming." },
     { year: "2022", title: "Problem Solving", desc: "Dove deep into Data Structures & Algorithms, building analytical skills." },
-    { year: "2023", title: "Web & Cloud", desc: "Built full-stack applications and explored AWS cloud architecture." },
-    { year: "2024", title: "AI & Future", desc: "Exploring Generative AI, LLMs, and building intelligent agentic systems." }
+    { year: "2023", title: "Full-Stack & Python", desc: "Built full-stack web applications with React, Python, and relational/NoSQL databases." },
+    { year: "2024–26", title: "GenAI & Agentic Systems", desc: "Building asynchronous RAG pipelines, LangChain workflows, and autonomous AI coding agents." }
   ];
 
   const drivers = [

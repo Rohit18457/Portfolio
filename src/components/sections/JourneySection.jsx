@@ -14,10 +14,10 @@ const JourneySection = () => {
 
   const roadmap = [
     { year: "Year 1", title: "Learned Programming", desc: "Started with C++, understood the basics of logical thinking." },
-    { year: "Year 2", title: "DSA & Problem Solving", desc: "Mastered data structures and conquered hundreds of algorithmic challenges." },
-    { year: "Year 3", title: "Web & Cloud", desc: "Built full-stack applications and learned to deploy them on AWS." },
-    { year: "Year 4", title: "AI & Placements", desc: "Exploring LLMs, Agentic Systems, and preparing for industry roles." },
-    { year: "Future", title: "Software Engineer", desc: "Building scalable and impactful systems as a professional." }
+    { year: "Year 2", title: "DSA & Problem Solving", desc: "Mastered data structures and solved 350+ algorithmic challenges." },
+    { year: "Year 3", title: "Full-Stack & Backends", desc: "Built full-stack web apps with React, FastAPI, Docker, and vector databases." },
+    { year: "Year 4", title: "GenAI & Agentic Systems", desc: "Architected async RAG pipelines, LangChain workflows, and autonomous coding agents." },
+    { year: "Future", title: "Software Engineer", desc: "Building scalable and impactful AI-powered systems as a professional." }
   ];
 
   return (
