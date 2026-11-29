@@ -13,12 +13,12 @@ const ProjectsSection = () => {
       category: "RAG Architecture",
       desc: "An asynchronous document-based AI question-answering system that offloads retrieval and LLM inference to background workers for scalable, non-blocking query processing.",
       image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      tech: ["Python", "FastAPI", "Redis/Valkey", "RQ", "Qdrant", "Sentence Transformers", "Groq", "Docker", "Docker Compose"],
+      tech: ["Python", "FastAPI", "Redis/Valkey", "RQ", "Qdrant", "Groq", "Docker", "Docker Compose"],
       architecture: "Client → FastAPI → Redis/Valkey Queue → RQ Worker → Qdrant Retrieval + Groq LLM → Answer",
       features: [
         "Non-blocking job submission returning instant job_id & status polling",
         "Distributed Redis/Valkey queue with RQ background workers",
-        "Vector similarity search via Qdrant & Sentence Transformers + Groq generation"
+        "Vector similarity search via Qdrant + Groq LLM answer generation"
       ],
       challenges: "Decoupling heavy embedding retrieval and LLM inference from HTTP request lifecycles using reliable background queues.",
       learnings: "Mastered asynchronous task orchestration, containerized multi-service setup with Docker Compose, and production RAG patterns.",

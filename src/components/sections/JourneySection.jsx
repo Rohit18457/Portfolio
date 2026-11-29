@@ -13,7 +13,7 @@ const JourneySection = () => {
   const pathLength = useTransform(scrollYProgress, [0, 1], [0, 1.5]);
 
   const roadmap = [
-    { year: "Year 1", title: "Learned Programming", desc: "Started with C++, understood the basics of logical thinking." },
+    { year: "Year 1", title: "Learned Programming", desc: "Started programming, understood core fundamentals and logical thinking." },
     { year: "Year 2", title: "DSA & Problem Solving", desc: "Mastered data structures and solved 350+ algorithmic challenges." },
     { year: "Year 3", title: "Full-Stack & Backends", desc: "Built full-stack web apps with React, FastAPI, Docker, and vector databases." },
     { year: "Year 4", title: "GenAI & Agentic Systems", desc: "Architected async RAG pipelines, LangChain workflows, and autonomous coding agents." },

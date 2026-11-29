@@ -19,7 +19,6 @@ const SkillsSection = () => {
   const skills = [
     { name: 'Python', category: 'Languages', level: 'Advanced' },
     { name: 'JavaScript', category: 'Languages', level: 'Advanced' },
-    { name: 'C++', category: 'Languages', level: 'Intermediate' },
     { name: 'React', category: 'Web', level: 'Advanced' },
     { name: 'FastAPI', category: 'Web', level: 'Intermediate' },
     { name: 'HTML', category: 'Web', level: 'Advanced' },
@@ -34,7 +33,6 @@ const SkillsSection = () => {
     { name: 'AI Agents', category: 'AI', level: 'Intermediate' },
     { name: 'Prompt Engineering', category: 'AI', level: 'Advanced' },
     { name: 'Groq / LLMs', category: 'AI', level: 'Intermediate' },
-    { name: 'Sentence Transformers', category: 'AI', level: 'Intermediate' },
     { name: 'Docker', category: 'Tools', level: 'Intermediate' },
     { name: 'Docker Compose', category: 'Tools', level: 'Intermediate' },
     { name: 'RQ (Redis Queue)', category: 'Tools', level: 'Intermediate' },

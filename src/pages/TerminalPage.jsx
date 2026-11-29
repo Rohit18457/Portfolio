@@ -38,9 +38,9 @@ const TerminalPage = () => {
       '5. PCB Defect Detection System (Computer Vision, Python, Deep Learning)'
     ],
     skills: () => [
-      'Languages: Python, JavaScript, C++',
+      'Languages: Python, JavaScript',
       'Web & APIs: React, FastAPI, HTML, CSS',
-      'AI & Agents: LangChain, RAG Pipelines, Generative AI, AI Agents, Prompt Engineering, Groq, Sentence Transformers',
+      'AI & Agents: LangChain, RAG Pipelines, Generative AI, AI Agents, Prompt Engineering, Groq',
       'Databases & Queues: Qdrant, Redis / Valkey, MongoDB, MySQL',
       'Tools & DevOps: Docker, Docker Compose, RQ, Pydantic v2, Git & GitHub',
       'Core CS: DSA, OOP, DBMS, OS, Computer Networks'
