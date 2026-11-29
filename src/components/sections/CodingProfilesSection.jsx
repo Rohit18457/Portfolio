@@ -7,7 +7,7 @@ const CodingProfilesSection = () => {
   return (
     <section id="profiles" className="section profiles-section">
       <div className="container">
-        <motion.div 
+        <motion.div
           className="section-header"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -19,9 +19,9 @@ const CodingProfilesSection = () => {
 
         <div className="profiles-grid">
           {/* GitHub Profile */}
-          <motion.a 
-            href="https://github.com/Rohit18457" 
-            target="_blank" 
+          <motion.a
+            href="https://github.com/Rohit18457"
+            target="_blank"
             rel="noreferrer"
             className="profile-card glass-card"
             initial={{ opacity: 0, y: 30 }}
@@ -45,9 +45,9 @@ const CodingProfilesSection = () => {
           </motion.a>
 
           {/* LeetCode Profile */}
-          <motion.a 
-            href="https://leetcode.com/u/Rohit_Suryawanshi18457/" 
-            target="_blank" 
+          <motion.a
+            href="https://leetcode.com/u/Rohit_Suryawanshi18457/"
+            target="_blank"
             rel="noreferrer"
             className="profile-card glass-card"
             initial={{ opacity: 0, y: 30 }}
@@ -68,7 +68,7 @@ const CodingProfilesSection = () => {
             <div className="lc-stats">
               <div className="lc-stat easy">
                 <span>Easy</span>
-                <strong>177</strong>
+                <strong>175</strong>
               </div>
               <div className="lc-stat medium">
                 <span>Medium</span>
@@ -82,9 +82,9 @@ const CodingProfilesSection = () => {
           </motion.a>
 
           {/* LinkedIn Profile */}
-          <motion.a 
-            href="https://www.linkedin.com/in/rohit-suryawanshi-dev" 
-            target="_blank" 
+          <motion.a
+            href="https://www.linkedin.com/in/rohit-suryawanshi-dev"
+            target="_blank"
             rel="noreferrer"
             className="profile-card glass-card"
             initial={{ opacity: 0, y: 30 }}
